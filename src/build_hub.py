@@ -112,11 +112,16 @@ nav = "".join(f'<button class="nav-item" data-filter="{k}"><i class="fas {ic}"><
               f'<em data-count="{k}">{counts[k]}</em></button>' for k, n, ic, _ in SECTIONS)
 chips = '<button class="fchip on" data-filter="all">All</button>' + "".join(
     f'<button class="fchip" data-filter="{k}">{esc(n)}</button>' for k, n, *_ in SECTIONS)
-sections = "".join(
-    f'<section class="sec" id="sec-{k}" data-sec="{k}"><div class="sec-head"><div><h2><i class="fas {ic}"></i>{esc(n)}</h2>'
-    f'<p>{esc(blurb)}</p></div><span class="sec-count" data-count="{k}">{counts[k]}</span></div>'
-    f'<div class="grid grid-{k}">' + "".join(card(d) for d in DASHBOARDS if d["sec"] == k) + "</div></section>"
-    for k, n, ic, blurb in SECTIONS)
+def section(k, n, ic, blurb):
+    return (f'<section class="sec" id="sec-{k}" data-sec="{k}"><div class="sec-head"><div><h2><i class="fas {ic}"></i>{esc(n)}</h2>'
+            f'<p>{esc(blurb)}</p></div><span class="sec-count" data-count="{k}">{counts[k]}</span></div>'
+            f'<div class="grid grid-{k}">' + "".join(card(d) for d in DASHBOARDS if d["sec"] == k) + "</div></section>")
+
+
+# Small sections listed together in PAIRED share one row, split by a vertical divider.
+PAIRED = ("ops", "lead")
+sections = ('<div class="sec-pair">' + "".join(section(*s) for s in SECTIONS if s[0] in PAIRED) + "</div>"
+            + "".join(section(*s) for s in SECTIONS if s[0] not in PAIRED))
 rows = "".join(row(d) for d in DASHBOARDS)
 
 PAGE = open(os.path.join(ROOT, "src", "template.html"), encoding="utf-8").read()
