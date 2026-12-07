@@ -119,7 +119,7 @@ def section(k, n, ic, blurb):
 
 
 # Small sections listed in PAIRED share one row (1 : 2 : 1 by card count), split by vertical dividers.
-PAIRED = ("ops", "lead", "bd")
+PAIRED = ("ops", "lead")
 sections = ('<div class="sec-pair">' + "".join(section(*s) for s in SECTIONS if s[0] in PAIRED) + "</div>"
             + "".join(section(*s) for s in SECTIONS if s[0] not in PAIRED))
 rows = "".join(row(d) for d in DASHBOARDS)
