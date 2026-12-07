@@ -54,7 +54,7 @@ DASHBOARDS = [
          tracks="Leads → Retail", source="Google Sheets", refresh="Live", live=True, glow="20,160,140", words="ampere greaves ev magnus nexus"),
     dict(sec="oem", name="BGauss", url="https://bgauss-ldr-dashboard.vercel.app/", logo=TEXT_LOGO("BGAUSS", "#0B6E4F", 160),
          tracks="Leads → Retail", source="Google Sheets", refresh="Live", live=True, glow="11,110,79", words="bgauss ev scooter max c12 ruv"),
-    dict(sec="oem", name="Bajaj Auto", url="https://bajaj-ldr-dashboard.web.app/",
+    dict(sec="oem", name="Bajaj Auto", url="https://bajaj-ldr-dashboard.vercel.app/",
          logo='<img src="https://upload.wikimedia.org/wikipedia/commons/2/2b/Bajaj_Auto_Ltd_logo.svg" alt="Bajaj Auto">',
          tracks="Leads → Retail", source="Google Sheets", refresh="Live", live=True, glow="0,85,170", words="bajaj ktm triumph chetak pulsar"),
     dict(sec="oem", name="Jawa · Yezdi · BSA", url="https://jawa-dashboard.vercel.app/",
