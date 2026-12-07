@@ -10,10 +10,10 @@ import html, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 SECTIONS = [
-    ("ops", "Business Management", "fa-briefcase", "Annual operating plan and business planning across the bikes business."),
+    ("ops", "Business Management", "fa-briefcase", "Annual operating plan vs actual."),
     ("lead", "Lead Tracking", "fa-bullseye", "Lead delivery and daily triggers across OEMs."),
     ("oem", "OEM Performance", "fa-motorcycle", "Lead-to-retail performance for each OEM partner."),
-    ("bd", "BD Contribution", "fa-chart-pie", "BikeDekho's share of OEM retails, measured against Vahan registrations."),
+    ("bd", "BD Contribution", "fa-chart-pie", "Our share of OEM retails vs Vahan."),
 ]
 
 TEXT_LOGO = lambda word, color, w=150: (
@@ -118,8 +118,8 @@ def section(k, n, ic, blurb):
             f'<div class="grid grid-{k}">' + "".join(card(d) for d in DASHBOARDS if d["sec"] == k) + "</div></section>")
 
 
-# Small sections listed together in PAIRED share one row, split by a vertical divider.
-PAIRED = ("ops", "lead")
+# Small sections listed in PAIRED share one row (1 : 2 : 1 by card count), split by vertical dividers.
+PAIRED = ("ops", "lead", "bd")
 sections = ('<div class="sec-pair">' + "".join(section(*s) for s in SECTIONS if s[0] in PAIRED) + "</div>"
             + "".join(section(*s) for s in SECTIONS if s[0] not in PAIRED))
 rows = "".join(row(d) for d in DASHBOARDS)

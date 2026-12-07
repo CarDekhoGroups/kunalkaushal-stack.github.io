@@ -204,17 +204,23 @@ img{display:block}
 .tool-icon{width:30px;height:30px;border-radius:8px;font-size:12px}
 .desc{font-size:11.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card-foot{padding:7px 12px;font-size:11.5px}
-/* Business Management | Lead Tracking on one row */
-.sec-pair{display:flex;align-items:stretch;margin-bottom:30px}
-.sec-pair>.sec{margin-bottom:0;padding:0 28px}
+/* Business Management | Lead Tracking | BD Contribution on one row: columns sized by card count so every card is the same width */
+.sec-pair{display:grid;grid-template-columns:1fr 2fr 1fr;margin-bottom:30px}
+.sec-pair>.sec{margin-bottom:0;padding:0 22px;min-width:0}
 .sec-pair>.sec:first-child{padding-left:0}
+.sec-pair>.sec:last-child{padding-right:0}
 .sec-pair>.sec+.sec{border-left:1px solid var(--border)}
-.sec-pair>.sec[hidden]+.sec{border-left:0;padding-left:0}
-.sec-pair>.sec{flex:0 1 auto}
-.sec-pair>.sec:last-child{flex:1 1 auto}
-.sec-pair .grid-ops,.sec-pair .grid-lead{grid-template-columns:repeat(auto-fill,minmax(250px,270px))}
-.sec-pair .grid-ops{grid-template-columns:minmax(250px,270px)}
-@media (max-width:760px){.sec-pair{flex-direction:column}.sec-pair>.sec{padding:0}.sec-pair>.sec+.sec{border-left:0;margin-top:26px}}
+.sec-pair .sec-head{justify-content:flex-start;align-items:center;gap:10px}
+.sec-pair .sec-head>div{min-width:0}
+.sec-pair .sec-head p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sec-pair .sec-count{align-self:flex-start;margin-top:2px}
+.sec-pair .grid-ops,.sec-pair .grid-bd{grid-template-columns:1fr}
+.sec-pair .grid-lead{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* when the filter shows only one of them, fall back to a plain stack */
+.sec-pair:has(>.sec[hidden]){display:block}
+.sec-pair:has(>.sec[hidden])>.sec{padding:0;border-left:0;margin-bottom:30px}
+.sec-pair:has(>.sec[hidden]) .grid-ops,.sec-pair:has(>.sec[hidden]) .grid-bd,.sec-pair:has(>.sec[hidden]) .grid-lead{grid-template-columns:repeat(auto-fill,minmax(250px,300px))}
+@media (max-width:900px){.sec-pair{grid-template-columns:1fr}.sec-pair>.sec{padding:0}.sec-pair>.sec+.sec{border-left:0;margin-top:26px}}
 </style>
 </head>
 <body>
