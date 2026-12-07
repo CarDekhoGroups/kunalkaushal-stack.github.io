@@ -10,7 +10,7 @@ import html, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 SECTIONS = [
-    ("ops", "Operations", "fa-gauge-high", "Business planning across the bikes business."),
+    ("ops", "Business Management", "fa-briefcase", "Annual operating plan and business planning across the bikes business."),
     ("lead", "Lead Tracking", "fa-bullseye", "Lead delivery and daily triggers across OEMs."),
     ("oem", "OEM Performance", "fa-motorcycle", "Lead-to-retail performance for each OEM partner."),
     ("bd", "BD Contribution", "fa-chart-pie", "BikeDekho's share of OEM retails, measured against Vahan registrations."),
@@ -23,9 +23,9 @@ TEXT_LOGO = lambda word, color, w=150: (
 
 # section, name, url, tracks, source, refresh, live?, search words, + logo (OEM) or icon/description (others), glow rgb
 DASHBOARDS = [
-    dict(sec="ops", name="Bike AOP Tracker Business Management", url="https://adityakumar-bikes.github.io/leadbu-manager/", icon="fa-briefcase",
+    dict(sec="ops", name="Bike AOP Tracker", url="https://adityakumar-bikes.github.io/leadbu-manager/", icon="fa-briefcase",
          cat="Business Manager", desc="Annual operating plan tracking and lead operations management.",
-         tracks="Plan vs actual", source="Firebase app", refresh="Live", live=True, words="aop leadbu manager plan"),
+         tracks="Plan vs actual", source="Firebase app", refresh="Live", live=True, words="aop leadbu manager plan business management"),
     dict(sec="lead", name="Daily Trigger Enterprise Business", url="https://daily-trigger-dashboard.vercel.app", icon="fa-bolt",
          cat="Delivery Tracker", desc="Daily triggers, run-rate against target, spends and margin across OEMs.",
          tracks="Leads · Spends · Margin", source="Google Sheets", refresh="Live", live=True, words="daily trigger dashboard run rate spends margin targets"),
